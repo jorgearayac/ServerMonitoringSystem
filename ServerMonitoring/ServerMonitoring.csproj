@@ -9,4 +9,8 @@
 
   <ProjectExtensions><VisualStudio><UserProperties configuration_4appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
 
+  <ItemGroup>
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.5" />
+  </ItemGroup>
+
 </Project>
