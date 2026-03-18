@@ -26,7 +26,7 @@ public class RabbitMqPublisher : IMessagePublisher
             autoDelete: false);
     }
 
-    public Task PublishAsync<T>(string topic, T message)
+    public Task PublishAsync<T>(string topic, T message) 
     {
         var json = JsonSerializer.Serialize(message);
         var body = Encoding.UTF8.GetBytes(json);

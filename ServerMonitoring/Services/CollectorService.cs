@@ -45,7 +45,8 @@ public class StatisticsCollectorService
                 Console.WriteLine(
                     $"[{stats.Timestamp:HH:mm:ss}] Published to {topic} — " +
                     $"Available: {stats.AvailableMemory} MB, Mem: {stats.MemoryUsage} MB, " +
-                    $"CPU: {stats.CpuUsage}%,);
+                    $"CPU: {stats.CpuUsage}%"
+                    );
             }
             catch (Exception ex)
             {
