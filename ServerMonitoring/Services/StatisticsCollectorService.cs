@@ -4,7 +4,7 @@ using ServerMonitoring.Messaging;
 
 namespace ServerMonitoring.Services;
 
-public class StatisticsCollectorService
+public class StatisticsCollectorService : IDisposable
 {
     // Get the current process name for performance counters
     private static readonly string processName = Process.GetCurrentProcess().ProcessName;
@@ -73,5 +73,13 @@ public class StatisticsCollectorService
             CpuUsage = Math.Round(cpuUsage, 2),
             Timestamp = DateTime.Now
         };
+    }
+
+    // Dispose method to clean up performance counters
+    public void Dispose()
+    {
+        _cpuCounter?.Dispose();
+        _usedMemory?.Dispose();
+        _availableMemory?.Dispose();
     }
 }
